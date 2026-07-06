@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Elkok | AI Engineer & Data Scientist</title>
+<meta name="description" content="Mohamed Elkok - AI Engineer, Data Scientist, AI Engineer. Building intelligent AI systems that solve real-world problems.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#050816',primary:'#3B82F6',secondary:'#8B5CF6',accent:'#06B6D4',surface:'#0a0f2e'},fontFamily:{sans:['Inter','system-ui'],mono:['JetBrains Mono','monospace']}}}}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#050816;color:#fff;overflow-x:hidden}
+.glass{background:rgba(10,15,46,0.6);backdrop-filter:blur(20px);border:1px solid rgba(59,130,246,0.1)}
+.glass-card{background:rgba(10,15,46,0.5);backdrop-filter:blur(16px);border:1px solid rgba(59,130,246,0.15);transition:all .4s cubic-bezier(.4,0,.2,1)}
+.glass-card:hover{border-color:rgba(59,130,246,0.4);box-shadow:0 0 40px rgba(59,130,246,.1),0 25px 50px -12px rgba(0,0,0,.5);transform:translateY(-8px)}
+.gradient-text{background:linear-gradient(135deg,#3B82F6,#8B5CF6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gradient-text-animated{background:linear-gradient(135deg,#3B82F6,#8B5CF6,#06B6D4,#3B82F6);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradShift 6s ease infinite}
+@keyframes gradShift{0%,100%{background-position:0%50%}50%{background-position:100%50%}}
+@keyframes float{0%,100%{transform:translateY(0)rotate(0deg)}50%{transform:translateY(-20px)rotate(5deg)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse-glow{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.animate-float{animation:float 6s ease-in-out infinite}
+.animate-slide-up{animation:slideUp .8s ease-out forwards}
+.animate-fade-in{animation:fadeIn 1s ease-out forwards}
+.btn-glow{position:relative;overflow:hidden;transition:all .3s ease}
+.btn-glow::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s}
+.btn-glow:hover::before{left:100%}
+.btn-glow:hover{box-shadow:0 0 30px rgba(59,130,246,.4);transform:translateY(-2px)}
+.reveal{opacity:0;transform:translateY(60px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.timeline-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#3B82F6,#8B5CF6,#06B6D4);transform:translateX(-50%)}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#050816}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3B82F6,#8B5CF6);border-radius:4px}
+#loader{position:fixed;inset:0;background:#050816;z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .8s,visibility .8s}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-ring{width:80px;height:80px;border:3px solid transparent;border-top-color:#3B82F6;border-radius:50%;animation:spin 1s linear infinite;position:relative}
+.loader-ring::before,.loader-ring::after{content:'';position:absolute;border-radius:50%;border:3px solid transparent}
+.loader-ring::before{top:5px;left:5px;right:5px;bottom:5px;border-top-color:#8B5CF6;animation:spin 2s linear infinite reverse}
+.loader-ring::after{top:15px;left:15px;right:15px;bottom:15px;border-top-color:#06B6D4;animation:spin 3s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(max-width:768px){.timeline-line{left:20px}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="loader-ring"></div><p class="mt-6 text-primary font-mono text-sm tracking-widest">INITIALIZING AI SYSTEM...</p></div>
+
+<canvas id="bg-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
+
+<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex justify-between items-center">
+<a href="#home" class="text-2xl font-bold gradient-text">ME</a>
+<div class="hidden lg:flex items-center gap-8">
+<a href="#home" class="text-sm text-slate-300 hover:text-primary transition">Home</a>
+<a href="#about" class="text-sm text-slate-300 hover:text-primary transition">About</a>
+<a href="#skills" class="text-sm text-slate-300 hover:text-primary transition">Skills</a>
+<a href="#projects" class="text-sm text-slate-300 hover:text-primary transition">Projects</a>
+<a href="#education" class="text-sm text-slate-300 hover:text-primary transition">Education</a>
+<a href="#certifications" class="text-sm text-slate-300 hover:text-primary transition">Certs</a>
+<a href="#contact" class="text-sm text-slate-300 hover:text-primary transition">Contact</a>
+</div>
+<button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="lg:hidden text-slate-300"><i class="fas fa-bars text-xl"></i></button>
+</div>
+</div>
+<div id="mobile-menu" class="hidden lg:hidden glass mx-6 rounded-2xl p-6">
+<div class="flex flex-col gap-4">
+<a href="#home" class="text-slate-300 hover:text-primary">Home</a>
+<a href="#about" class="text-slate-300 hover:text-primary">About</a>
+<a href="#skills" class="text-slate-300 hover:text-primary">Skills</a>
+<a href="#projects" class="text-slate-300 hover:text-primary">Projects</a>
+<a href="#education" class="text-slate-300 hover:text-primary">Education</a>
+<a href="#certifications" class="text-slate-300 hover:text-primary">Certifications</a>
+<a href="#contact" class="text-slate-300 hover:text-primary">Contact</a>
+</div>
+</div>
+</nav>
+
+<section id="home" class="relative min-h-screen flex items-center justify-center pt-20">
+<div class="absolute inset-0 pointer-events-none overflow-hidden">
+<div class="absolute top-20 left-10 text-primary/20 text-4xl animate-float"><i class="fas fa-brain"></i></div>
+<div class="absolute top-40 right-20 text-secondary/20 text-3xl animate-float" style="animation-delay:1s"><i class="fas fa-robot"></i></div>
+<div class="absolute bottom-40 left-20 text-accent/20 text-5xl animate-float" style="animation-delay:2s"><i class="fas fa-microchip"></i></div>
+<div class="absolute top-60 left-1/3 text-primary/15 text-3xl animate-float" style="animation-delay:1.5s"><i class="fas fa-network-wired"></i></div>
+<div class="absolute bottom-60 right-10 text-secondary/15 text-4xl animate-float" style="animation-delay:.5s"><i class="fas fa-code"></i></div>
+<div class="absolute top-32 right-1/3 text-accent/20 text-2xl animate-float" style="animation-delay:2.5s"><i class="fas fa-database"></i></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+<div class="animate-slide-up" style="animation-delay:.2s">
+<div class="inline-flex items-center gap-2 glass rounded-full px-5 py-2 mb-8">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+<span class="text-emerald-400 text-sm font-mono">Available for Opportunities</span>
+</div>
+</div>
+<h1 class="text-6xl md:text-8xl lg:text-9xl font-black mb-6 animate-slide-up" style="animation-delay:.4s"><span class="gradient-text-animated">Mohamed Elkok</span></h1>
+<div class="text-xl md:text-2xl text-slate-400 mb-4 font-mono animate-slide-up" style="animation-delay:.6s"><span id="typewriter"></span><span class="animate-pulse">|</span></div>
+<p class="text-slate-400 max-w-3xl mx-auto text-lg leading-relaxed mb-10 animate-slide-up" style="animation-delay:.8s">I build intelligent AI systems that solve real-world problems using Machine Learning, Deep Learning, Computer Vision, Natural Language Processing, and Data Science.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4 animate-slide-up" style="animation-delay:1s">
+<a href="#projects" class="btn-glow px-8 py-4 rounded-xl glass text-white font-bold text-lg border border-blue-500/30"><i class="fas fa-rocket mr-2"></i>Explore Projects</a>
+<a href="#contact" class="btn-glow px-8 py-4 rounded-xl glass text-white font-bold text-lg border border-cyan-500/30"><i class="fas fa-envelope mr-2"></i>Contact Me</a>
+</div>
+<div class="flex justify-center gap-4 mt-12 animate-fade-in" style="animation-delay:1.2s">
+<a href="https://github.com/MohamedElkok" target="_blank" class="w-12 h-12 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-blue-500 hover:border-blue-500/40 transition-all hover:-translate-y-1"><i class="fab fa-github text-xl"></i></a>
+<a href="https://linkedin.com/in/mohamed-elkok-2372b4313" target="_blank" class="w-12 h-12 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-blue-500 hover:border-blue-500/40 transition-all hover:-translate-y-1"><i class="fab fa-linkedin text-xl"></i></a>
+<a href="https://kaggle.com/mohamedalkok" target="_blank" class="w-12 h-12 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-blue-500 hover:border-blue-500/40 transition-all hover:-translate-y-1"><i class="fab fa-kaggle text-xl"></i></a>
+<a href="mailto:mohamedalkok339@gmail.com" class="w-12 h-12 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-blue-500 hover:border-blue-500/40 transition-all hover:-translate-y-1"><i class="fas fa-envelope text-xl"></i></a>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<a href="#about" class="text-slate-500 hover:text-blue-500 transition"><i class="fas fa-chevron-down text-2xl"></i></a>
+</div>
+</div>
+</section>
+<section id="about" class="py-32 relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-20 reveal">
+<span class="text-blue-500 font-mono text-sm tracking-widest uppercase">About Me</span>
+<h2 class="text-4xl md:text-6xl font-bold mt-4 mb-6">Who Am I?</h2>
+<div class="w-24 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-400 mx-auto rounded-full"></div>
+</div>
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="reveal">
+<div class="relative">
+<div class="absolute -inset-4 bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-cyan-400/20 rounded-3xl blur-2xl"></div>
+<div class="relative glass-card rounded-3xl p-8">
+<div class="grid grid-cols-2 gap-4">
+<div class="text-center p-4 rounded-xl bg-surface/50"><i class="fas fa-brain text-3xl text-blue-500 mb-2"></i><p class="font-bold">AI</p></div>
+<div class="text-center p-4 rounded-xl bg-surface/50"><i class="fas fa-robot text-3xl text-purple-500 mb-2"></i><p class="font-bold">ML</p></div>
+<div class="text-center p-4 rounded-xl bg-surface/50"><i class="fas fa-eye text-3xl text-cyan-400 mb-2"></i><p class="font-bold">CV</p></div>
+<div class="text-center p-4 rounded-xl bg-surface/50"><i class="fas fa-comments text-3xl text-blue-500 mb-2"></i><p class="font-bold">NLP</p></div>
+</div>
+</div>
+</div>
+</div>
+<div class="reveal">
+<h3 class="text-3xl font-bold mb-6 gradient-text">AI Engineer & Data Scientist</h3>
+<p class="text-slate-400 leading-relaxed mb-6 text-lg">I am a Junior Data Scientist based in Mansoura, Egypt, with expertise in building intelligent systems that solve real-world problems. My journey in AI started with a deep curiosity about how machines can learn and make decisions.</p>
+<p class="text-slate-400 leading-relaxed mb-8 text-lg">I enjoy transforming complex data into actionable insights and building scalable AI products that improve people's lives. Whether it's detecting diseases from medical images, analyzing customer sentiment, or predicting market trends.</p>
+<div class="flex flex-wrap gap-3">
+<span class="px-4 py-2 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm">Artificial Intelligence</span>
+<span class="px-4 py-2 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm">Machine Learning</span>
+<span class="px-4 py-2 rounded-lg bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 text-sm">Deep Learning</span>
+<span class="px-4 py-2 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm">Data Science</span>
+<span class="px-4 py-2 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm">Computer Vision</span>
+<span class="px-4 py-2 rounded-lg bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 text-sm">NLP</span>
+<span class="px-4 py-2 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm">Python</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills" class="py-32 relative" style="background:rgba(10,15,46,0.3)">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-20 reveal">
+<span class="text-blue-500 font-mono text-sm tracking-widest uppercase">Technical Skills</span>
+<h2 class="text-4xl md:text-6xl font-bold mt-4 mb-6">My Arsenal</h2>
+<div class="w-24 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-400 mx-auto rounded-full"></div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="glass-card rounded-2xl p-6 reveal">
+<div class="flex items-center gap-3 mb-6"><div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center"><i class="fas fa-code text-blue-500 text-xl"></i></div><h3 class="text-xl font-bold">Programming</h3></div>
+<div class="space-y-4">
+<div class="flex items-center justify-between"><span class="text-slate-300">Python</span><div class="flex gap-1"><div class="w-3 h-3 rounded-full bg-blue-500"></div><div class="w-3 h-3 rounded-full bg-blue-500"></div><div class="w-3 h-3 rounded-full bg-blue-500"></div><div class="w-3 h-3 rounded-full bg-blue-500"></div><div class="w-3 h-3 rounded-full bg-blue-500"></div></div></div>
+<div class="flex items-center justify-between"><span class="text-slate-300">SQL</span><div class="flex gap-1"><div class="w-3 h-3 rounded-full bg-blue-500"></div><div class="w-3 h-3 rounded-full bg-blue-500"></div><div class="w-3 h-3 rounded-full bg-blue-500"></div><div class="w-3 h-3 rounded-full bg-blue-500"></div><div class="w-3 h-3 rounded-full bg-slate-700"></div></div></div>
+<div class="flex items-center justify-between"><span class="text-slate-300">C++</span><div class="flex gap-1"><div class="w-3 h-3 rounded-full bg-blue-500"></div><div class="w-3 h-3 rounded-full bg-blue-500"></div><div class="w-3 h-3 rounded-full bg-blue-500"></div><div class="w-3 h-3 rounded-full bg-slate-700"></div><div class="w-3 h-3 rounded-full bg-slate-700"></div></div></div>
+</div>
+</div>
+
+<div class="glass-card rounded-2xl p-6 reveal">
+<div class="flex items-center gap-3 mb-6"><div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center"><i class="fas fa-chart-line text-purple-500 text-xl"></i></div><h3 class="text-xl font-bold">Data Science</h3></div>
+<div class="space-y-4">
+<div class="flex items-center justify-between"><span class="text-slate-300">Pandas</span><div class="flex gap-1"><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div></div></div>
+<div class="flex items-center justify-between"><span class="text-slate-300">NumPy</span><div class="flex gap-1"><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div></div></div>
+<div class="flex items-center justify-between"><span class="text-slate-300">Matplotlib</span><div class="flex gap-1"><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-slate-700"></div></div></div>
+<div class="flex items-center justify-between"><span class="text-slate-300">Scikit-learn</span><div class="flex gap-1"><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-purple-500"></div><div class="w-3 h-3 rounded-full bg-slate-700"></div></div></div>
+</div>
+</div>
+
+<div class="glass-card rounded-2xl p-6 reveal">
+<div class="flex items-center gap-3 mb-6"><div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center"><i class="fas fa-brain text-cyan-400 text-xl"></i></div><h3 class="text-xl font-bold">Machine Learning</h3></div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">Regression</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">Classification</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">Clustering</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">XGBoost</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">Random Forest</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">Feature Engineering</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">Model Evaluation</span>
+</div>
+</div>
+
+<div class="glass-card rounded-2xl p-6 reveal">
+<div class="flex items-center gap-3 mb-6"><div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center"><i class="fas fa-network-wired text-blue-500 text-xl"></i></div><h3 class="text-xl font-bold">Deep Learning</h3></div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-sm border border-blue-500/20">TensorFlow</span>
+<span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-sm border border-blue-500/20">PyTorch</span>
+<span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-sm border border-blue-500/20">CNN</span>
+<span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-sm border border-blue-500/20">RNN</span>
+<span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-sm border border-blue-500/20">LSTM</span>
+<span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-sm border border-blue-500/20">Transformers</span>
+</div>
+</div>
+
+<div class="glass-card rounded-2xl p-6 reveal">
+<div class="flex items-center gap-3 mb-6"><div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center"><i class="fas fa-eye text-purple-500 text-xl"></i></div><h3 class="text-xl font-bold">Computer Vision</h3></div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-sm border border-purple-500/20">OpenCV</span>
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-sm border border-purple-500/20">YOLOv8</span>
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-sm border border-purple-500/20">Image Processing</span>
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-sm border border-purple-500/20">Object Detection</span>
+</div>
+</div>
+
+<div class="glass-card rounded-2xl p-6 reveal">
+<div class="flex items-center gap-3 mb-6"><div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center"><i class="fas fa-comments text-cyan-400 text-xl"></i></div><h3 class="text-xl font-bold">NLP</h3></div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">Text Classification</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">Chatbots</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">Sentiment Analysis</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">NER</span>
+</div>
+</div>
+
+<div class="glass-card rounded-2xl p-6 reveal">
+<div class="flex items-center gap-3 mb-6"><div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center"><i class="fas fa-tools text-purple-500 text-xl"></i></div><h3 class="text-xl font-bold">Developer Tools</h3></div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-sm border border-purple-500/20">Git</span>
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-sm border border-purple-500/20">GitHub</span>
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-sm border border-purple-500/20">Kaggle</span>
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-sm border border-purple-500/20">VS Code</span>
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-sm border border-purple-500/20">Jupyter</span>
+</div>
+</div>
+
+<div class="glass-card rounded-2xl p-6 reveal">
+<div class="flex items-center gap-3 mb-6"><div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center"><i class="fas fa-users text-cyan-400 text-xl"></i></div><h3 class="text-xl font-bold">Soft Skills</h3></div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">Problem Solving</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">Communication</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-sm border border-cyan-400/20">Teamwork</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="projects" class="py-32 relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-20 reveal">
+<span class="text-blue-500 font-mono text-sm tracking-widest uppercase">Featured Work</span>
+<h2 class="text-4xl md:text-6xl font-bold mt-4 mb-6">Projects</h2>
+<div class="w-24 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-400 mx-auto rounded-full"></div>
+</div>
+<div class="grid lg:grid-cols-2 gap-8">
+
+
+<div class="glass-card rounded-3xl overflow-hidden reveal group">
+<div class="h-64 bg-gradient-to-br from-purple-500/20 via-cyan-400/20 to-blue-500/20 flex items-center justify-center relative overflow-hidden">
+<i class="fas fa-camera text-7xl text-purple-500/30 group-hover:text-purple-500/50 transition-all group-hover:scale-110"></i>
+</div>
+<div class="p-8">
+<h3 class="text-2xl font-bold mb-3 group-hover:text-purple-500 transition-colors">YOLOv8 Object Detection System</h3>
+<p class="text-slate-400 mb-6 leading-relaxed">Built a real-time object detection model using YOLOv8. Focused on image analysis in medical and security domains. Tools: Python, YOLOv8, OpenCV.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-xs border border-blue-500/20">Python</span>
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-xs border border-purple-500/20">YOLOv8</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-xs border border-cyan-400/20">OpenCV</span>
+<span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-xs border border-blue-500/20">Computer Vision</span>
+</div>
+<div class="flex gap-3">
+<a href="https://www.linkedin.com/posts/mohamed-elkok-2372b4313_i-have-developed-a-robust-video-analysis-activity-7321196794426646530-jHW8" target="_blank" class="btn-glow flex-1 px-4 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold text-center text-sm"><i class="fab fa-linkedin mr-2"></i>LinkedIn Post</a>
+</div>
+</div>
+</div>
+
+<div class="glass-card rounded-3xl overflow-hidden reveal group">
+<div class="h-64 bg-gradient-to-br from-cyan-400/20 via-blue-500/20 to-purple-500/20 flex items-center justify-center relative overflow-hidden">
+<i class="fas fa-video text-7xl text-cyan-400/30 group-hover:text-cyan-400/50 transition-all group-hover:scale-110"></i>
+</div>
+<div class="p-8">
+<h3 class="text-2xl font-bold mb-3 group-hover:text-cyan-400 transition-colors">AI-Powered Video Analysis Tool</h3>
+<p class="text-slate-400 mb-6 leading-relaxed">Detected vehicles, people, and animals in videos using YOLOv8. Designed for traffic analysis and surveillance. Tools: Python, YOLOv8, OpenCV.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-xs border border-blue-500/20">Python</span>
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-xs border border-purple-500/20">YOLOv8</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-xs border border-cyan-400/20">Video Processing</span>
+<span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-xs border border-blue-500/20">OpenCV</span>
+</div>
+<div class="flex gap-3">
+<a href="https://www.linkedin.com/posts/mohamed-elkok-2372b4313_%D9%83%D9%86%D8%AA-%D8%AF%D8%A7%D9%8A%D9%85%D8%A7-%D8%A8%D9%81%D9%83%D8%B1-%D9%84%D9%8A%D9%87-%D9%85%D9%86%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%D8%B4-%D8%A7%D9%84%D9%84%D9%8A-%D8%A8%D9%86%D8%AA%D8%B9%D9%84%D9%85%D9%87-activity-7324392606631608320-_B_x" target="_blank" class="btn-glow w-full px-4 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold text-center text-sm"><i class="fab fa-linkedin mr-2"></i>LinkedIn Post</a>
+</div>
+</div>
+</div>
+
+<div class="glass-card rounded-3xl overflow-hidden reveal group">
+<div class="h-64 bg-gradient-to-br from-blue-500/20 via-purple-500/20 to-cyan-400/20 flex items-center justify-center relative overflow-hidden">
+<div class="text-center">
+<i class="fab fa-kaggle text-7xl text-blue-500/30 group-hover:text-blue-500/50 transition-all group-hover:scale-110 mb-4"></i>
+<div class="px-4 py-2 rounded-full bg-yellow-500/20 text-yellow-400 text-sm font-bold border border-yellow-500/30"><i class="fas fa-trophy mr-2"></i>Top 149 / 15,382</div>
+</div>
+</div>
+<div class="p-8">
+<h3 class="text-2xl font-bold mb-3 group-hover:text-blue-500 transition-colors">Kaggle ML Projects</h3>
+<p class="text-slate-400 mb-6 leading-relaxed">Ranked Top 149 out of 15,382 participants in the Titanic Competition. Multiple notebooks involving Data Cleaning, EDA, Feature Engineering, XGBoost, Random Forest, and Model Optimization.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-xs border border-blue-500/20">Data Cleaning</span>
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-xs border border-purple-500/20">EDA</span>
+<span class="px-3 py-1 rounded-lg bg-cyan-400/10 text-cyan-400 text-xs border border-cyan-400/20">XGBoost</span>
+<span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-xs border border-blue-500/20">Random Forest</span>
+<span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-xs border border-purple-500/20">Feature Engineering</span>
+</div>
+<div class="flex gap-3">
+<a href="https://kaggle.com/mohamedalkok" target="_blank" class="btn-glow w-full px-4 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold text-center text-sm"><i class="fab fa-kaggle mr-2"></i>Kaggle Profile</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="education" class="py-32 relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-20 reveal">
+<span class="text-blue-500 font-mono text-sm tracking-widest uppercase">Academic</span>
+<h2 class="text-4xl md:text-6xl font-bold mt-4 mb-6">Education</h2>
+<div class="w-24 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-400 mx-auto rounded-full"></div>
+</div>
+<div class="relative max-w-3xl mx-auto">
+<div class="timeline-line hidden md:block"></div>
+<div class="relative flex flex-col md:flex-row items-center gap-8 reveal">
+<div class="md:w-1/2 md:text-right md:pr-12"></div>
+<div class="w-4 h-4 rounded-full bg-purple-500 border-4 border-bg hidden md:block shrink-0" style="box-shadow:0 0 20px rgba(139,92,246,0.5)"></div>
+<div class="md:w-1/2 md:pl-12">
+<div class="glass-card rounded-2xl p-6">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center"><i class="fas fa-graduation-cap text-purple-500"></i></div>
+<div><h3 class="text-xl font-bold">Obour Institute</h3><p class="text-purple-500 text-sm">Bachelor's in Computer Science</p></div>
+</div>
+<p class="text-slate-400 text-sm leading-relaxed">Studied Computer Science with focus on Artificial Intelligence, Machine Learning, Data Structures, Algorithms, and Software Engineering.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="certifications" class="py-32 relative" style="background:rgba(10,15,46,0.3)">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-20 reveal">
+<span class="text-blue-500 font-mono text-sm tracking-widest uppercase">Credentials</span>
+<h2 class="text-4xl md:text-6xl font-bold mt-4 mb-6">Certifications</h2>
+<div class="w-24 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-400 mx-auto rounded-full"></div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="glass-card rounded-2xl p-6 reveal group">
+<div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-all"><i class="fas fa-certificate text-blue-500 text-2xl"></i></div>
+<h3 class="text-lg font-bold mb-2">Data Science & AI Diploma</h3>
+<p class="text-slate-400 text-sm">Comprehensive diploma covering data science fundamentals, machine learning, and AI applications.</p>
+</div>
+<div class="glass-card rounded-2xl p-6 reveal group">
+<div class="w-14 h-14 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4 group-hover:bg-purple-500/20 transition-all"><i class="fab fa-kaggle text-purple-500 text-2xl"></i></div>
+<h3 class="text-lg font-bold mb-2">Kaggle Learn</h3>
+<p class="text-slate-400 text-sm">Completed multiple micro-courses on Python, Machine Learning, Data Visualization, and Pandas.</p>
+</div>
+<div class="glass-card rounded-2xl p-6 reveal group">
+<div class="w-14 h-14 rounded-xl bg-cyan-400/10 flex items-center justify-center mb-4 group-hover:bg-cyan-400/20 transition-all"><i class="fas fa-robot text-cyan-400 text-2xl"></i></div>
+<h3 class="text-lg font-bold mb-2">Artificial Intelligence Course</h3>
+<p class="text-slate-400 text-sm">In-depth course on AI fundamentals, neural networks, and deep learning architectures.</p>
+</div>
+<div class="glass-card rounded-2xl p-6 reveal group">
+<div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-all"><i class="fas fa-briefcase text-blue-500 text-2xl"></i></div>
+<h3 class="text-lg font-bold mb-2">Freelancing & Personal Branding</h3>
+<p class="text-slate-400 text-sm">Learned professional freelancing skills, client communication, and personal brand building.</p>
+</div>
+<div class="glass-card rounded-2xl p-6 reveal group">
+<div class="w-14 h-14 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4 group-hover:bg-purple-500/20 transition-all"><i class="fas fa-users text-purple-500 text-2xl"></i></div>
+<h3 class="text-lg font-bold mb-2">Soft Skills & Career Development</h3>
+<p class="text-slate-400 text-sm">Communication, teamwork, leadership, and professional career development skills.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-32 relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-20 reveal">
+<span class="text-blue-500 font-mono text-sm tracking-widest uppercase">Highlights</span>
+<h2 class="text-4xl md:text-6xl font-bold mt-4 mb-6">Achievements</h2>
+<div class="w-24 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-400 mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+<div class="glass-card rounded-2xl p-6 text-center reveal group">
+<div class="text-4xl font-bold gradient-text mb-2 group-hover:scale-110 transition-transform">50+</div>
+<div class="text-slate-400 text-sm">Projects Completed</div>
+</div>
+<div class="glass-card rounded-2xl p-6 text-center reveal group">
+<div class="text-4xl font-bold gradient-text mb-2 group-hover:scale-110 transition-transform">10+</div>
+<div class="text-slate-400 text-sm">Certificates</div>
+</div>
+<div class="glass-card rounded-2xl p-6 text-center reveal group">
+<div class="text-4xl font-bold gradient-text mb-2 group-hover:scale-110 transition-transform">25+</div>
+<div class="text-slate-400 text-sm">GitHub Repos</div>
+</div>
+<div class="glass-card rounded-2xl p-6 text-center reveal group">
+<div class="text-4xl font-bold gradient-text mb-2 group-hover:scale-110 transition-transform">5+</div>
+<div class="text-slate-400 text-sm">Competitions</div>
+</div>
+<div class="glass-card rounded-2xl p-6 text-center reveal group">
+<div class="text-4xl font-bold gradient-text mb-2 group-hover:scale-110 transition-transform">1000+</div>
+<div class="text-slate-400 text-sm">Hours Learning</div>
+</div>
+<div class="glass-card rounded-2xl p-6 text-center reveal group">
+<div class="text-4xl font-bold gradient-text mb-2 group-hover:scale-110 transition-transform">Top 149</div>
+<div class="text-slate-400 text-sm">Kaggle Titanic / 15,382</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="py-32 relative" style="background:rgba(10,15,46,0.3)">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-20 reveal">
+<span class="text-blue-500 font-mono text-sm tracking-widest uppercase">Get In Touch</span>
+<h2 class="text-4xl md:text-6xl font-bold mt-4 mb-6">Contact Me</h2>
+<div class="w-24 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-400 mx-auto rounded-full"></div>
+</div>
+<div class="grid lg:grid-cols-2 gap-12">
+<div class="reveal">
+<h3 class="text-3xl font-bold mb-6 gradient-text">Let's Build Something Amazing</h3>
+<p class="text-slate-400 mb-8 text-lg leading-relaxed">Have a project in mind? Looking for an AI Engineer? Or just want to chat about the latest in Machine Learning? I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center"><i class="fas fa-user text-blue-500"></i></div>
+<div><p class="text-slate-400 text-sm">Name</p><p class="font-semibold">Mohamed Elkok</p></div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center"><i class="fas fa-envelope text-purple-500"></i></div>
+<div><p class="text-slate-400 text-sm">Email</p><a href="mailto:mohamedalkok339@gmail.com" class="font-semibold hover:text-blue-500 transition">mohamedalkok339@gmail.com</a></div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center"><i class="fas fa-phone text-cyan-400"></i></div>
+<div><p class="text-slate-400 text-sm">Phone</p><p class="font-semibold">+20 100 750 8143</p></div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center"><i class="fab fa-linkedin text-blue-500"></i></div>
+<div><p class="text-slate-400 text-sm">LinkedIn</p><a href="https://linkedin.com/in/mohamed-elkok-2372b4313" target="_blank" class="font-semibold hover:text-blue-500 transition">linkedin.com/in/mohamed-elkok</a></div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center"><i class="fab fa-github text-purple-500"></i></div>
+<div><p class="text-slate-400 text-sm">GitHub</p><a href="https://github.com/MohamedElkok" target="_blank" class="font-semibold hover:text-purple-500 transition">github.com/MohamedElkok</a></div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center"><i class="fab fa-kaggle text-cyan-400"></i></div>
+<div><p class="text-slate-400 text-sm">Kaggle</p><a href="https://kaggle.com/mohamedalkok" target="_blank" class="font-semibold hover:text-cyan-400 transition">kaggle.com/mohamedalkok</a></div>
+</div>
+</div>
+</div>
+<div class="reveal">
+<div class="glass-card rounded-3xl p-8">
+<h3 class="text-2xl font-bold mb-6">Send a Message</h3>
+<form id="contact-form" action="https://formspree.io/f/xkolyjya" method="POST">
+<div class="space-y-4">
+<div>
+<label class="block text-slate-400 text-sm mb-2">Name</label>
+<input type="text" name="name" placeholder="Your name" required class="w-full px-4 py-3 rounded-xl bg-surface/50 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition">
+</div>
+<div>
+<label class="block text-slate-400 text-sm mb-2">Email</label>
+<input type="email" name="email" placeholder="your@email.com" required class="w-full px-4 py-3 rounded-xl bg-surface/50 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition">
+</div>
+<div>
+<label class="block text-slate-400 text-sm mb-2">Subject</label>
+<input type="text" name="subject" placeholder="Project inquiry" class="w-full px-4 py-3 rounded-xl bg-surface/50 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition">
+</div>
+<div>
+<label class="block text-slate-400 text-sm mb-2">Message</label>
+<textarea name="message" rows="5" placeholder="Tell me about your project..." required class="w-full px-4 py-3 rounded-xl bg-surface/50 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition resize-none"></textarea>
+</div>
+<input type="text" name="_gotcha" style="display:none">
+
+<button type="submit" id="submit-btn" class="btn-glow w-full px-8 py-4 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold text-lg">
+<i class="fas fa-paper-plane mr-2"></i>Send Message
+</button>
+<div id="form-status" class="mt-4 text-center hidden">
+<p class="text-emerald-400 font-semibold"><i class="fas fa-check-circle mr-2"></i>Thank you! Your message has been sent.</p>
+</div>
+<div id="form-error" class="mt-4 text-center hidden">
+<p class="text-red-400 font-semibold"><i class="fas fa-exclamation-circle mr-2"></i>Something went wrong. Please try again.</p>
+</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="py-12 px-6 border-t border-slate-800/50">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-2xl font-bold gradient-text">ME</div>
+<div class="flex gap-6">
+<a href="#home" class="text-slate-400 hover:text-blue-500 transition text-sm">Home</a>
+<a href="#about" class="text-slate-400 hover:text-blue-500 transition text-sm">About</a>
+<a href="#skills" class="text-slate-400 hover:text-blue-500 transition text-sm">Skills</a>
+<a href="#projects" class="text-slate-400 hover:text-blue-500 transition text-sm">Projects</a>
+<a href="#contact" class="text-slate-400 hover:text-blue-500 transition text-sm">Contact</a>
+</div>
+<div class="flex gap-4">
+<a href="https://github.com/MohamedElkok" target="_blank" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-slate-400 hover:text-blue-500 transition"><i class="fab fa-github"></i></a>
+<a href="https://linkedin.com/in/mohamed-elkok-2372b4313" target="_blank" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-slate-400 hover:text-blue-500 transition"><i class="fab fa-linkedin"></i></a>
+<a href="https://kaggle.com/mohamedalkok" target="_blank" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-slate-400 hover:text-blue-500 transition"><i class="fab fa-kaggle"></i></a>
+<a href="mailto:mohamedalkok339@gmail.com" class="w-10 h-10 rounded-lg glass flex items-center justify-center text-slate-400 hover:text-blue-500 transition"><i class="fas fa-envelope"></i></a>
+</div>
+</div>
+<div class="text-center mt-8 text-slate-500 text-sm">
+<p> 2026 Mohamed Elkok</p>
+</div>
+</div>
+</footer>
+
+<script>
+// Loading Screen
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+    }, 1500);
+});
+
+// Typewriter Effect
+const phrases = ['AI Engineer', 'Data Scientist', 'AI Engineer', 'Deep Learning Specialist'];
+let phraseIndex = 0, charIndex = 0, isDeleting = false;
+function typeWriter() {
+    const current = phrases[phraseIndex];
+    const element = document.getElementById('typewriter');
+    if (isDeleting) {
+        element.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+    } else {
+        element.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+    }
+    let speed = isDeleting ? 50 : 100;
+    if (!isDeleting && charIndex === current.length) {
+        speed = 2000; isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+        isDeleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; speed = 500;
+    }
+    setTimeout(typeWriter, speed);
+}
+typeWriter();
+
+// Scroll Reveal
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+        }
+    });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Navbar Scroll Effect
+window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+        nav.classList.add('glass');
+        nav.style.background = 'rgba(5,8,22,0.9)';
+    } else {
+        nav.classList.remove('glass');
+        nav.style.background = 'transparent';
+    }
+});
+
+// Particle Background
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+        this.opacity = Math.random() * 0.5 + 0.1;
+    }
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+    }
+    draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(59, 130, 246, ${this.opacity})`;
+        ctx.fill();
+    }
+}
+
+for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    // Draw connections
+    for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 150) {
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.strokeStyle = `rgba(59, 130, 246, ${0.1 * (1 - dist / 150)})`;
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+            }
+        }
+    }
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('mobile-menu').classList.add('hidden');
+    });
+});
+
+// AJAX Form Submission for Formspree
+const contactForm = document.getElementById('contact-form');
+const submitBtn = document.getElementById('submit-btn');
+const formStatus = document.getElementById('form-status');
+const formError = document.getElementById('form-error');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const formData = new FormData(contactForm);
+        const xhr = new XMLHttpRequest();
+
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+        submitBtn.disabled = true;
+
+        xhr.open('POST', 'https://formspree.io/f/xkolyjya');
+        xhr.setRequestHeader('Accept', 'application/json');
+
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Send Message';
+                submitBtn.disabled = false;
+
+                if (xhr.status === 200) {
+                    formStatus.classList.remove('hidden');
+                    formError.classList.add('hidden');
+                    contactForm.reset();
+                    setTimeout(() => {
+                        formStatus.classList.add('hidden');
+                    }, 5000);
+                } else {
+                    formError.classList.remove('hidden');
+                    formStatus.classList.add('hidden');
+                }
+            }
+        };
+
+        xhr.send(formData);
+    });
+}
+</script>
+</body>
+</html>
